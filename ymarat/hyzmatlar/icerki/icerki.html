@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1b4332" />
+    <meta name="description" content="YMARAT Design Studio - Içki Dizaýn" />
+    <title>YMARAT | Içki Dizaýn</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231b4332'/%3E%3Ctext x='50' y='68' font-family='Georgia, serif' font-size='60' font-weight='bold' fill='%23f8f7f4' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
+        body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f8f7f4;color:#0d0d0d;line-height:1.6;min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+        body.noscroll{overflow:hidden!important;height:100vh}
+        a{text-decoration:none;color:inherit}
+        ul{list-style:none}
+        img{max-width:100%;height:auto;display:block}
+        .container{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,24px)}
+        ::-webkit-scrollbar{width:5px}
+        ::-webkit-scrollbar-track{background:#e0e8e2}
+        ::-webkit-scrollbar-thumb{background:#1b4332;border-radius:3px}
+
+        header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:clamp(14px,3vw,18px) 0;background:rgba(248,247,244,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(27,67,50,.12)}
+        header .container{display:flex;align-items:center;justify-content:space-between}
+        .brand{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(20px,5vw,24px);letter-spacing:2px;color:#0d0d0d}
+        .brand .gold{color:#1b4332}
+
+        .menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s ease;z-index:1000;pointer-events:none}
+        .menu-overlay.active{opacity:1;visibility:visible;pointer-events:auto}
+        .side-panel{position:fixed;top:0;right:0;width:min(360px,88vw);height:100vh;height:100dvh;background:#f8f7f4;box-shadow:-8px 0 40px rgba(0,0,0,.1);z-index:1001;transform:translateX(100%);transition:transform .5s cubic-bezier(.25,.46,.45,.94);padding:clamp(70px,15vw,80px) clamp(18px,5vw,28px) 30px;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;pointer-events:none}
+        .side-panel.open{transform:translateX(0);pointer-events:auto}
+        .side-panel .close-btn{position:absolute;top:18px;right:20px;font-size:30px;background:none;border:none;color:#0d0d0d;cursor:pointer;transition:transform .3s;line-height:1;padding:4px;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+        .side-panel .close-btn:hover{transform:rotate(90deg)}
+        .side-panel nav{display:flex;flex-direction:column;gap:6px;flex:1;justify-content:center}
+        .nav-item{display:block;padding:9px 0;font-size:clamp(17px,4.5vw,20px);font-weight:400;color:#0d0d0d;letter-spacing:.5px;opacity:0;transform:translateX(20px);transition:opacity .5s ease,transform .5s ease,color .3s}
+        .nav-item.visible{opacity:1;transform:translateX(0)}
+        .nav-item:hover{color:#1b4332}
+        .nav-item.active-page{color:#1b4332;font-weight:600}
+        .side-panel .lang-switch{display:flex;gap:8px;margin-top:24px;justify-content:center}
+        .side-panel .lang-switch button{background:transparent;border:1px solid #c5d0c8;color:#5f6b62;font-size:12px;font-weight:600;padding:8px 16px;border-radius:4px;cursor:pointer;transition:all .3s;text-transform:uppercase;font-family:inherit}
+        .side-panel .lang-switch button.active{background:#1b4332;color:#f8f7f4;border-color:#1b4332}
+        .side-panel .lang-switch button:hover:not(.active){border-color:#1b4332;color:#0d0d0d}
+        .menu-toggle{display:flex;flex-direction:column;justify-content:center;align-items:center;width:40px;height:40px;gap:5px;cursor:pointer;background:transparent;border:none;padding:6px;z-index:1002;position:relative}
+        .menu-toggle span{display:block;width:24px;height:2px;background:#0d0d0d;border-radius:2px;transition:all .3s ease-in-out;transform-origin:center}
+        .menu-toggle.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+        .menu-toggle.active span:nth-child(2){opacity:0;transform:translateX(-10px)}
+        .menu-toggle.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+        #main-content{min-height:100vh;min-height:100dvh;padding-top:clamp(60px,14vw,80px);display:flex;flex-direction:column;padding-bottom:80px}
+
+        /* ===== PAGE HERO ===== */
+        .page-hero{min-height:clamp(280px,42vh,420px);display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1b4332 0%,#2d5a44 50%,#3d7a5a 100%);position:relative;border-radius:0 0 clamp(24px,5vw,40px) clamp(24px,5vw,40px);overflow:hidden;padding:clamp(50px,10vw,80px) 20px;margin-bottom:clamp(30px,6vw,50px)}
+        .page-hero::before{content:'IÇKI';position:absolute;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(80px,20vw,300px);color:rgba(255,255,255,.05);letter-spacing:clamp(8px,2.5vw,20px);white-space:nowrap;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+        .page-hero-inner{position:relative;z-index:1;text-align:center;max-width:800px}
+        .page-hero-label{font-size:11px;letter-spacing:clamp(5px,1.5vw,8px);text-transform:uppercase;color:#a8d5b5;font-weight:500;margin-bottom:14px}
+        .page-hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,8vw,80px);font-weight:900;color:#f8f7f4;letter-spacing:clamp(3px,1.5vw,6px);line-height:1.1}
+        .page-hero h1 .gold{color:#a8d5b5;font-style:italic}
+        .page-hero-sub{margin-top:16px;color:rgba(248,247,244,.85);font-size:clamp(13px,3vw,17px);font-weight:300;max-width:640px;margin-left:auto;margin-right:auto;padding:0 10px;line-height:1.7}
+
+        /* ===== CATEGORIES ===== */
+        .cat-section{padding:clamp(10px,3vw,20px) 0 clamp(40px,8vw,60px)}
+        .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,20px)}
+        .cat-card{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#dce5de;display:block;box-shadow:0 6px 20px rgba(0,0,0,.06);transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s ease}
+        .cat-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(27,67,50,.2)}
+        .cat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+        .cat-card:hover img{transform:scale(1.08)}
+        .cat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,13,.88) 0%,rgba(13,13,13,.2) 50%,rgba(13,13,13,.02) 80%);z-index:1;transition:background .4s ease}
+        .cat-card:hover::before{background:linear-gradient(to top,rgba(13,13,13,.94) 0%,rgba(13,13,13,.28) 55%,rgba(13,13,13,.05) 85%)}
+        .cat-content{position:absolute;bottom:0;left:0;right:0;padding:clamp(16px,2.5vw,22px);z-index:2;color:#f8f7f4}
+        .cat-num{display:block;font-family:'Playfair Display',Georgia,serif;font-size:12px;letter-spacing:4px;color:#a8d5b5;font-weight:600;margin-bottom:6px}
+        .cat-content h3{font-family:'Playfair Display',Georgia,serif;font-size:clamp(16px,2.2vw,20px);font-weight:700;line-height:1.2;letter-spacing:.3px}
+        .cat-arrow{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(248,247,244,.6);transition:color .3s,transform .3s}
+        .cat-arrow svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+        .cat-card:hover .cat-arrow{color:#a8d5b5;transform:translateX(3px)}
+
+        /* ===== BACK BUTTON ===== */
+        .back-btn-wrapper{position:fixed;bottom:max(24px,env(safe-area-inset-bottom,24px));right:max(20px,env(safe-area-inset-right,20px));z-index:999;transition:opacity .35s ease,transform .35s ease}
+        .back-btn-wrapper.hidden{opacity:0;transform:translateY(24px);pointer-events:none}
+        .back-btn-wrapper .back-btn{display:inline-flex;align-items:center;gap:8px;background:#1b4332;color:#f8f7f4;border:none;padding:13px 24px;border-radius:40px;font-size:14px;font-weight:600;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 24px rgba(27,67,50,.4);font-family:'Inter',sans-serif;text-decoration:none;transition:background .3s ease,transform .3s ease,box-shadow .3s ease}
+        .back-btn-wrapper .back-btn:hover{background:#0f2c20;transform:translateY(-3px);box-shadow:0 14px 32px rgba(27,67,50,.5)}
+        .back-btn-wrapper .back-btn svg{width:18px;height:18px;flex-shrink:0}
+
+        footer{background:#f8f7f4;border-top:1px solid #d5ddd6;padding:32px 0 24px;width:100%;position:relative;z-index:2;margin-top:auto}
+        footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+        footer .brand{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:18px;letter-spacing:2px}
+        footer .brand .gold{color:#1b4332}
+        footer p{color:#6b7a6f;font-size:13px}
+        footer .footer-links{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+        footer .footer-links a{color:#6b7a6f;font-size:13px;transition:color .3s}
+        footer .footer-links a:hover{color:#1b4332}
+
+        .reveal{opacity:0;transform:translateY(40px);transition:all .8s ease}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+        .reveal-delay-1{transition-delay:.05s}
+        .reveal-delay-2{transition-delay:.1s}
+        .reveal-delay-3{transition-delay:.15s}
+
+        @media (max-width:992px){
+            .cat-grid{grid-template-columns:repeat(3,1fr)}
+        }
+        @media (max-width:768px){
+            .cat-grid{grid-template-columns:repeat(2,1fr)}
+            footer .container{flex-direction:column;text-align:center}
+        }
+        @media (max-width:480px){
+            .page-hero::before{display:none}
+            .cat-grid{gap:12px}
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <a href="../../index.html" class="brand">YM<span class="gold">ARAT</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menýu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="side-panel" id="sidePanel">
+        <button class="close-btn" id="closePanel" aria-label="Ýap">&times;</button>
+        <nav>
+            <a href="../../index.html" class="nav-item" data-i18n="nav_home">Baş sahypa</a>
+            <a href="../hyzmatlar.html" class="nav-item active-page" data-i18n="nav_services">Hyzmatlar</a>
+            <a href="../../biz-barada/biz-barada.html" class="nav-item" data-i18n="nav_about">Biz Barada</a>
+            <a href="../../yerine-yetiren-proektler/yerine-yetiren-proektler.html" class="nav-item" data-i18n="nav_completed">Durmuşa geçirilen proýektlerimiz</a>
+            <a href="../../habarlasmak.html" class="nav-item" data-i18n="nav_contact">Habarlaşmak</a>
+            <div class="lang-switch">
+                <button class="active" data-lang="tk" type="button">TK</button>
+                <button data-lang="ru" type="button">RU</button>
+                <button data-lang="en" type="button">EN</button>
+            </div>
+        </nav>
+    </div>
+
+    <div id="main-content">
+        <section class="page-hero">
+            <div class="page-hero-inner">
+                <div class="page-hero-label reveal" data-i18n="icerki_hero_label">HYZMAT · 01</div>
+                <h1 class="reveal reveal-delay-1">
+                    <span data-i18n="icerki_hero_title_1">Içki</span>
+                    <span class="gold" data-i18n="icerki_hero_title_2">Dizaýn</span>
+                </h1>
+                <p class="page-hero-sub reveal reveal-delay-2" data-i18n="icerki_hero_sub">Içki giňişlikler üçin özboluşly, estetiki we funksional çözgütler.</p>
+            </div>
+        </section>
+
+        <section class="cat-section">
+            <div class="container">
+                <div class="cat-grid">
+                    <a href="cagalar-otagy.html" class="cat-card reveal reveal-delay-1">
+                        <img src="https://images.unsplash.com/photo-1558044952-9ae4ff3f9ba5?w=500&q=80" alt="Çagalar Otagy" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">01</span>
+                            <h3 data-i18n="icerki_card_1">Çagalar Otagy</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="daca.html" class="cat-card reveal reveal-delay-1">
+                        <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=500&q=80" alt="Daça" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">02</span>
+                            <h3 data-i18n="icerki_card_2">Daça</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="gostinni.html" class="cat-card reveal reveal-delay-2">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=500&q=80" alt="Gostinni" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">03</span>
+                            <h3 data-i18n="icerki_card_3">Gostinni</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="ish-otagy.html" class="cat-card reveal reveal-delay-2">
+                        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=500&q=80" alt="Iş Otagy" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">04</span>
+                            <h3 data-i18n="icerki_card_4">Iş Otagy</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="karidor.html" class="cat-card reveal reveal-delay-3">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500&q=80" alt="Karidor" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">05</span>
+                            <h3 data-i18n="icerki_card_5">Karidor</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="kuhniya.html" class="cat-card reveal reveal-delay-3">
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80" alt="Kuhnýa" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">06</span>
+                            <h3 data-i18n="icerki_card_6">Kuhnýa</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="magazyn.html" class="cat-card reveal">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&q=80" alt="Magazyn" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">07</span>
+                            <h3 data-i18n="icerki_card_7">Magazyn</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="salon.html" class="cat-card reveal">
+                        <img src="https://images.unsplash.com/photo-1567016376408-0226e4d0c1ea?w=500&q=80" alt="Salon" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">08</span>
+                            <h3 data-i18n="icerki_card_8">Salon</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="sanuzel.html" class="cat-card reveal">
+                        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=500&q=80" alt="Sanuzel" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">09</span>
+                            <h3 data-i18n="icerki_card_9">Sanuzel</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="spalny-otagy.html" class="cat-card reveal">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500&q=80" alt="Spalny Otagy" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">10</span>
+                            <h3 data-i18n="icerki_card_10">Spalny Otagy</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="sport-zaly.html" class="cat-card reveal">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&q=80" alt="Sport Zaly" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">11</span>
+                            <h3 data-i18n="icerki_card_11">Sport Zaly</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="toy-mekan.html" class="cat-card reveal">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=500&q=80" alt="Toý Mekany" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">12</span>
+                            <h3 data-i18n="icerki_card_12">Toý Mekany</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="garderob.html" class="cat-card reveal">
+                        <img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=500&q=80" alt="Garderob" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">13</span>
+                            <h3 data-i18n="icerki_card_13">Garderob</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="basseyka.html" class="cat-card reveal">
+                        <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=500&q=80" alt="Basseýn" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">14</span>
+                            <h3 data-i18n="icerki_card_14">Basseýn</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="awto-salon.html" class="cat-card reveal">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500&q=80" alt="Awto Salon" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">15</span>
+                            <h3 data-i18n="icerki_card_15">Awto Salon</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="kafe.html" class="cat-card reveal">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=80" alt="Kafe" loading="lazy" />
+                        <div class="cat-content">
+                            <span class="cat-num">16</span>
+                            <h3 data-i18n="icerki_card_16">Kafe</h3>
+                            <span class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="back-btn-wrapper" id="backBtnWrapper">
+        <a href="../hyzmatlar.html" class="back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <span data-i18n="nav_services">Hyzmatlar</span>
+        </a>
+    </div>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="brand">YM<span class="gold">ARAT</span></div>
+            <p>© 2026 YMARAT Design. <span data-i18n="footer_rights">Ähli hukuklar goralan.</span></p>
+            <div class="footer-links">
+                <a href="../../index.html" data-i18n="nav_home">Baş sahypa</a>
+                <a href="../hyzmatlar.html" data-i18n="nav_services">Hyzmatlar</a>
+                <a href="../../biz-barada/biz-barada.html" data-i18n="nav_about">Biz Barada</a>
+                <a href="../../yerine-yetiren-proektler/yerine-yetiren-proektler.html" data-i18n="nav_completed">Durmuşa geçirilen proýektlerimiz</a>
+                <a href="../../habarlasmak.html" data-i18n="nav_contact">Habarlaşmak</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../lang.js"></script>
+    <script>
+        (function(){
+            'use strict';
+            const obs = new IntersectionObserver((entries)=>{
+                entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+            document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+            const menuToggle = document.getElementById('menuToggle');
+            const sidePanel = document.getElementById('sidePanel');
+            const menuOverlay = document.getElementById('menuOverlay');
+            const closePanel = document.getElementById('closePanel');
+            const body = document.body;
+            function openPanel(){
+                menuToggle.classList.add('active'); sidePanel.classList.add('open'); menuOverlay.classList.add('active'); body.classList.add('noscroll');
+                sidePanel.querySelectorAll('.nav-item').forEach((item, i) => {
+                    setTimeout(() => item.classList.add('visible'), i * 60);
+                });
+            }
+            function closePanelFn(){
+                menuToggle.classList.remove('active'); sidePanel.classList.remove('open'); menuOverlay.classList.remove('active'); body.classList.remove('noscroll');
+                sidePanel.querySelectorAll('.nav-item').forEach(el => el.classList.remove('visible'));
+            }
+            menuToggle.addEventListener('click', openPanel);
+            closePanel.addEventListener('click', closePanelFn);
+            menuOverlay.addEventListener('click', closePanelFn);
+            document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && sidePanel.classList.contains('open')) closePanelFn(); });
+            sidePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closePanelFn()));
+
+            const wrapper = document.getElementById('backBtnWrapper');
+            const footer = document.getElementById('footer');
+            if(wrapper && footer){
+                const bObs = new IntersectionObserver((entries)=>{
+                    entries.forEach(e => { if(e.isIntersecting) wrapper.classList.add('hidden'); else wrapper.classList.remove('hidden'); });
+                }, { threshold: 0, rootMargin: '0px' });
+                bObs.observe(footer);
+            }
+        })();
+    </script>
+</body>
+</html>

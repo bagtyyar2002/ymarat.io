@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1b4332" />
+    <meta name="description" content="YMARAT Design Studio - Binagärlik we içerki dizaýn" />
+    <title>YMARAT | Design Studio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231b4332'/%3E%3Ctext x='50' y='68' font-family='Georgia, serif' font-size='60' font-weight='bold' fill='%23f8f7f4' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
+        body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f8f7f4;color:#0d0d0d;line-height:1.6;min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+        body.noscroll{overflow:hidden!important;height:100vh}
+        a{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+        ul{list-style:none}
+        img{max-width:100%;height:auto;display:block}
+        .container{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,24px)}
+
+        ::-webkit-scrollbar{width:5px}
+        ::-webkit-scrollbar-track{background:#e0e8e2}
+        ::-webkit-scrollbar-thumb{background:#1b4332;border-radius:3px}
+
+        /* ===== OPENING ===== */
+        #opening-overlay{position:fixed;inset:0;z-index:9999;background:#f8f7f4;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s ease;padding:clamp(16px,4vw,40px)}
+        #opening-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+        #opening-overlay.gone{display:none}
+        .opening-content{display:flex;flex-direction:column;align-items:center;width:100%;max-width:680px}
+        .opening-logo{width:min(85vw, 580px);height:auto;aspect-ratio:27/14;fill:#1b4332;opacity:0;transform:scale(0.82);transition:opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1);will-change:opacity, transform;display:block}
+        .opening-logo.show{opacity:1;transform:scale(1)}
+        .opening-brand{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(22px,5vw,34px);letter-spacing:10px;color:#0d0d0d;margin-top:clamp(18px,3.5vw,28px);opacity:0;transform:translateY(12px);transition:opacity .5s ease, transform .5s ease;text-align:center;padding-left:10px}
+        .opening-brand.show{opacity:1;transform:translateY(0)}
+        .opening-brand .gold{color:#1b4332}
+        .opening-sub{font-size:clamp(9px,2vw,11px);letter-spacing:8px;text-transform:uppercase;color:#4a5548;margin-top:10px;opacity:0;transform:translateY(8px);transition:opacity .4s ease, transform .4s ease;text-align:center;padding-left:8px}
+        .opening-sub.show{opacity:1;transform:translateY(0)}
+
+        /* ===== HEADER ===== */
+        header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 0;transition:background .3s ease;background:rgba(248,247,244,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(27,67,50,.12)}
+        header .container{display:flex;align-items:center;justify-content:space-between}
+        .brand{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(20px,5vw,24px);letter-spacing:2px;color:#0d0d0d}
+        .brand .gold{color:#1b4332}
+
+        /* ===== SIDE MENU ===== */
+        .menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s ease;z-index:1000;pointer-events:none}
+        .menu-overlay.active{opacity:1;visibility:visible;pointer-events:auto}
+        .side-panel{position:fixed;top:0;right:0;width:min(360px,88vw);height:100vh;height:100dvh;background:#f8f7f4;box-shadow:-8px 0 40px rgba(0,0,0,.1);z-index:1001;transform:translateX(100%);transition:transform .5s cubic-bezier(.25,.46,.45,.94);padding:clamp(70px,15vw,80px) clamp(18px,5vw,28px) 30px;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;pointer-events:none}
+        .side-panel.open{transform:translateX(0);pointer-events:auto}
+        .side-panel .close-btn{position:absolute;top:18px;right:20px;font-size:30px;background:none;border:none;color:#0d0d0d;cursor:pointer;transition:transform .3s;line-height:1;padding:4px;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+        .side-panel .close-btn:hover{transform:rotate(90deg)}
+        .side-panel nav{display:flex;flex-direction:column;gap:6px;flex:1;justify-content:center}
+        .nav-item{display:block;padding:9px 0;font-size:clamp(17px,4.5vw,20px);font-weight:400;color:#0d0d0d;letter-spacing:.5px;opacity:0;transform:translateX(20px);transition:opacity .5s ease,transform .5s ease,color .3s}
+        .nav-item.visible{opacity:1;transform:translateX(0)}
+        .nav-item:hover{color:#1b4332}
+        .nav-item.active-page{color:#1b4332;font-weight:600}
+        .side-panel .lang-switch{display:flex;gap:8px;margin-top:24px;justify-content:center}
+        .side-panel .lang-switch button{background:transparent;border:1px solid #c5d0c8;color:#5f6b62;font-size:12px;font-weight:600;padding:8px 16px;border-radius:4px;cursor:pointer;transition:all .3s;text-transform:uppercase;font-family:inherit}
+        .side-panel .lang-switch button.active{background:#1b4332;color:#f8f7f4;border-color:#1b4332}
+        .side-panel .lang-switch button:hover:not(.active){border-color:#1b4332;color:#0d0d0d}
+
+        .menu-toggle{display:flex;flex-direction:column;justify-content:center;align-items:center;width:40px;height:40px;gap:5px;cursor:pointer;background:transparent;border:none;padding:6px;z-index:1002;position:relative}
+        .menu-toggle span{display:block;width:24px;height:2px;background:#0d0d0d;border-radius:2px;transition:all .3s ease-in-out;transform-origin:center}
+        .menu-toggle.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+        .menu-toggle.active span:nth-child(2){opacity:0;transform:translateX(-10px)}
+        .menu-toggle.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+        /* ===== HERO ===== */
+        #hero{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;position:relative;background:#f8f7f4;background-image:linear-gradient(to bottom,rgba(248,247,244,.82),rgba(248,247,244,.94)),url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1600&q=80');background-size:cover;background-position:center 30%;background-attachment:fixed;padding-top:80px}
+        #hero .container{position:relative;z-index:1}
+        .hero-content{text-align:center;padding:40px 0}
+        .hero-title{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(52px,12vw,130px);letter-spacing:4px;line-height:1.1;color:#0d0d0d;display:inline-block;opacity:0;transform:translateY(50px);transition:all 1s cubic-bezier(.34,1.56,.64,1)}
+        .hero-title.show{opacity:1;transform:translateY(0)}
+        .hero-title .gold{color:#1b4332}
+        .hero-title-sub{display:inline-block;font-family:'Inter',sans-serif;font-weight:300;font-size:clamp(16px,2.2vw,28px);letter-spacing:6px;text-transform:uppercase;color:#1b4332;margin-left:16px;opacity:0;transform:translateY(30px);transition:all .8s ease .3s}
+        .hero-title-sub.show{opacity:1;transform:translateY(0)}
+        .hero-tagline{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(14px,1.6vw,22px);letter-spacing:3px;color:#4a5548;margin-top:8px;opacity:0;transform:translateY(20px);transition:all .8s ease .6s;line-height:1.4}
+        .hero-tagline.show{opacity:1;transform:translateY(0)}
+        .hero-tagline span{display:block}
+        .hero-divider{width:60px;height:2px;background:#1b4332;margin:22px auto 18px;opacity:0;transition:all .8s ease .9s}
+        .hero-divider.show{opacity:1}
+        .hero-desc{color:#1a1f1a;font-size:16px;max-width:500px;margin:0 auto;opacity:0;transition:all .8s ease 1.1s;font-weight:400;text-shadow:0 2px 12px rgba(248,247,244,.6)}
+        .hero-desc.show{opacity:1}
+        .hero-actions{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:32px}
+        .hero-btn{display:inline-block;padding:14px 44px;border:1px solid #1b4332;color:#0d0d0d;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;background:rgba(248,247,244,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);cursor:pointer;opacity:0;transform:translateY(20px);transition:all .6s ease 1.3s;border-radius:4px}
+        .hero-btn.show{opacity:1;transform:translateY(0)}
+        .hero-btn:hover{background:#1b4332;color:#f8f7f4;box-shadow:0 8px 30px rgba(27,67,50,.3)}
+        .hero-scroll{display:flex;flex-direction:column;align-items:center;gap:4px;color:#4a5548;font-size:10px;letter-spacing:3px;text-transform:uppercase;opacity:0;animation:bounceDown 2.4s ease-in-out infinite;transition:opacity .8s ease 1.6s;cursor:pointer;padding-top:4px}
+        .hero-scroll.show{opacity:1}
+        .hero-scroll .line{width:1px;height:24px;background:linear-gradient(to bottom,#1b4332,transparent)}
+        @keyframes bounceDown{0%,100%{transform:translateY(0);opacity:.3}50%{transform:translateY(6px);opacity:1}}
+
+        /* ===== SECTIONS ===== */
+        section{padding:clamp(60px,10vw,100px) 0;position:relative}
+        section:nth-child(even){background:#eef2ee}
+        .section-label{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:#1b4332;font-weight:500;margin-bottom:6px}
+        .section-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,4.5vw,46px);font-weight:700;line-height:1.15;margin-bottom:14px;color:#0d0d0d}
+        .section-title .gold{color:#1b4332}
+        .section-desc{color:#3a4a3d;font-size:15px;max-width:520px;line-height:1.8;font-weight:300}
+        .text-center{text-align:center}
+        .mx-auto{margin-left:auto;margin-right:auto}
+
+        /* ===== ICON CTA ===== */
+        .icon-cta-wrap{margin-top:clamp(30px,6vw,50px);display:flex;justify-content:center}
+        .icon-cta{position:relative;display:inline-flex;align-items:center;justify-content:center;width:clamp(56px,14vw,72px);height:clamp(56px,14vw,72px);border-radius:50%;background:transparent;border:2px solid #1b4332;color:#1b4332;transition:all .4s cubic-bezier(.22,1,.36,1)}
+        .icon-cta::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(27,67,50,.2);animation:pulseRing 2.5s ease-out infinite;pointer-events:none}
+        @keyframes pulseRing{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.4);opacity:0}}
+        .icon-cta:hover{background:#1b4332;color:#f8f7f4;transform:scale(1.08);box-shadow:0 12px 32px rgba(27,67,50,.25)}
+        .icon-cta svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s}
+        .icon-cta:hover svg{transform:translateX(4px)}
+
+        /* ===== SERVICES ===== */
+        #services .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+        #services .service-card{border-radius:14px;overflow:hidden;position:relative;min-height:280px;display:flex;align-items:flex-end;padding:32px 28px;background-size:cover;background-position:center;transition:all .5s cubic-bezier(.25,.46,.45,.94);cursor:pointer;border:1px solid rgba(255,255,255,.1);box-shadow:0 6px 20px rgba(0,0,0,.04)}
+        #services .service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,13,.8) 0%,rgba(13,13,13,.15) 60%,rgba(13,13,13,.02) 100%);z-index:1;transition:background .5s ease}
+        #services .service-card:hover::before{background:linear-gradient(to top,rgba(13,13,13,.9) 0%,rgba(13,13,13,.25) 70%,rgba(13,13,13,.05) 100%)}
+        #services .service-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.18);border-color:rgba(27,67,50,.4)}
+        #services .service-card .card-content{position:relative;z-index:2;color:#fff;width:100%}
+        #services .service-card .card-content h3{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700;margin-bottom:8px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+        #services .service-card .card-content p{color:rgba(255,255,255,.85);font-size:14px;line-height:1.7;font-weight:300}
+        #services .service-card:nth-child(1){background-image:url('hyzmatlar/icerki/icerki/Gastinny\ çep\ 1.jpg?w=600&q=80')}
+        #services .service-card:nth-child(2){background-image:url('hyzmatlar/dasky/dasky dizayn/002 akdas.jpg?w=600&q=80')}
+        #services .service-card:nth-child(3){background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80')}
+
+        /* ===== ABOUT ===== */
+        #about .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:40px}
+        #about .about-text p{color:#2c3a2e;font-size:15px;line-height:1.9;margin-bottom:18px;font-weight:300}
+        #about .about-image{border-radius:12px;overflow:hidden;background:#dce5de;aspect-ratio:4/3;position:relative;box-shadow:0 12px 30px rgba(0,0,0,.06)}
+        #about .about-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+        #about .about-image:hover img{transform:scale(1.03)}
+
+        /* ===== CONTACT ===== */
+        #contact .contact-wrapper{display:flex;justify-content:center;margin-top:40px}
+        #contact .contact-info{background:#fff;padding:50px 40px;border-radius:14px;border:1px solid #d5ddd6;box-shadow:0 4px 12px rgba(0,0,0,.02);text-align:center;max-width:600px;width:100%;transition:all .4s}
+        #contact .contact-info:hover{border-color:#1b4332;box-shadow:0 20px 50px rgba(27,67,50,.12);transform:translateY(-4px)}
+        #contact .contact-info h3{font-family:'Playfair Display',Georgia,serif;font-size:24px;margin-bottom:12px}
+        #contact .contact-info p{color:#3a4a3d;font-size:15px;line-height:1.8;margin-bottom:20px;font-weight:300}
+        #contact .contact-info .detail{display:flex;align-items:center;justify-content:center;gap:14px;color:#3a4a3d;font-size:14px;margin-bottom:12px;font-weight:300}
+        #contact .contact-info .detail .emoji{font-size:18px;width:28px;text-align:center}
+        #contact .contact-info .socials{display:flex;justify-content:center;gap:14px;margin-top:24px}
+        #contact .contact-info .socials a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid #c5d0c8;color:#4a5548;transition:all .3s}
+        #contact .contact-info .socials a svg{width:18px;height:18px}
+        #contact .contact-info .socials a:hover{border-color:#1b4332;color:#1b4332;transform:translateY(-3px);background:rgba(27,67,50,.06)}
+
+        /* ===== FOOTER ===== */
+        footer{background:#f8f7f4;border-top:1px solid #d5ddd6;padding:32px 0 24px}
+        footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+        footer .brand{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:18px;letter-spacing:2px}
+        footer .brand .gold{color:#1b4332}
+        footer p{color:#6b7a6f;font-size:13px}
+        footer .footer-links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+        footer .footer-links a{color:#6b7a6f;font-size:13px;transition:color .3s}
+        footer .footer-links a:hover{color:#1b4332}
+
+        /* ===== REVEAL ===== */
+        .reveal{opacity:0;transform:translateY(40px);transition:all .8s ease}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+        .reveal-delay-1{transition-delay:.1s}
+        .reveal-delay-2{transition-delay:.2s}
+        .reveal-delay-3{transition-delay:.3s}
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width:992px){
+            #about .about-grid{grid-template-columns:1fr;gap:40px}
+            #about .about-image{aspect-ratio:16/10}
+            #hero{background-attachment:scroll}
+            #services .services-grid{grid-template-columns:repeat(2,1fr)}
+        }
+        @media (max-width:768px){
+            .side-panel{width:320px}
+            .hero-title-sub{display:block;margin-left:0;margin-top:4px}
+            footer .container{flex-direction:column;text-align:center}
+        }
+        @media (max-width:560px){
+            #services .services-grid{grid-template-columns:1fr}
+            #services .service-card{min-height:220px;padding:24px 20px}
+            #contact .contact-info{padding:36px 24px}
+        }
+        @media (max-width:480px){
+            .hero-title{font-size:42px;letter-spacing:2px}
+            .side-panel{width:100%;max-width:100%}
+            .opening-brand{letter-spacing:6px;padding-left:6px}
+            .opening-sub{letter-spacing:5px;padding-left:4px}
+        }
+        @supports (-webkit-touch-callout:none){
+            body{min-height:-webkit-fill-available}
+        }
+    </style>
+    <script type="application/ld+json">
+        {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "YMARAT Design Studio",
+        "image": "https://www.ymarat.design/logo.png",
+        "@id": "https://www.ymarat.design",
+        "url": "https://www.ymarat.design",
+        "telephone": "+99361344800",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Balkanabat 132-35",
+            "addressLocality": "Balkanabat",
+            "addressCountry": "TM"
+        },
+        "description": "Binagärlik we içerki dizaýn studiýasy"
+        }
+    </script>
+    <noscript>
+      <style>
+    #opening-overlay { display: none !important; }
+    .hero-title, .hero-title-sub, .hero-tagline,
+    .hero-divider, .hero-desc, .hero-btn, .hero-scroll {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+      </style>
+    </noscript>
+</head>
+<body>
+
+    <!-- ===== OPENING ===== -->
+    <div id="opening-overlay">
+        <div class="opening-content">
+            <svg class="opening-logo" id="openingLogo" viewBox="29 35 27 14" xmlns="http://www.w3.org/2000/svg" aria-label="YMARAT">
+                <path d="m51.34,46.3v-2.14l.91.67.08-.11-.99-.73v-1.33l.91.67.08-.11-5.21-3.85,1.21-.89-.08-.11-1.24.92-.9-.67,1.51-1.12-.08-.11-1.55,1.14-1.55-1.14-.08.11,1.51,1.12-.36.27-.54.4-1.24-.92-.08.11,1.21.89-2.21,1.64h0s0,0,0,0h0s-.14.1-.14.1l-2.35-1.74,1.21-.89-.08-.11-1.24.92-.9-.67,1.51-1.12-.08-.11-1.55,1.14-1.55-1.14-.08.11,1.51,1.12-.9.67-1.24-.92-.08.11,1.21.89-1.06.78-2.83,2.09-.09.07-1.23.91.08.11.91-.67v1.33l-.99.73.08.11.91-.67v2.14h-1.1v1.34h19.85v-1.34h-1.1Zm-1.62-3.33l.16.11.12.09v3.13h-5.61v-2.14l.91.67.08-.11-.99-.73v-1.33l.91.67.08-.11-1.04-.77-.69-.51,2.35-1.74h0s3.73,2.76,3.73,2.76Zm-8.91-.42l.69-.51.9.67-.55.41h0s-1.07.79-1.07.79v-1.33l.03-.02Zm3.44.02v1.33l-1.07-.79h0s-.55-.41-.55-.41l.9-.67.69.51.03.02Zm-1.07,3.73v-3.03l1.07.79v2.23h-1.07Zm-1.33-3.03v3.03h-1.07v-2.23l1.07-.79Zm-2.81-3.06l2.35,1.74-.69.51-1.04.77.08.11.91-.67v1.33l-.99.73.08.11.91-.67v2.14h-5.61v-3.12l4.01-2.96Zm12.16,6.09h-1.07v-3.03l1.07.79v2.23Zm0-3.73v1.33l-1.07-.79h0s-3.87-2.86-3.87-2.86l-.16-.12.9-.67,4.06,3,.14.1Zm-17.38,0l3.59-2.66.61-.45.9.67-3.51,2.6-.21.15-.31.23h0s-1.07.79-1.07.79v-1.33Zm0,1.5l1.07-.79v3.03h-1.07v-2.23Z"/>
+            </svg>
+            <div class="opening-brand" id="openingBrand">YM<span class="gold">ARAT</span></div>
+            <div class="opening-sub" id="openingSub">DESIGN STUDIO</div>
+        </div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="container">
+            <a href="#" class="brand">YM<span class="gold">ARAT</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menýu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== SIDE MENU (YALINLAŞTIRILDI) ===== -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="side-panel" id="sidePanel">
+        <button class="close-btn" id="closePanel" aria-label="Ýap">&times;</button>
+        <nav id="panelNav">
+            <a href="#hero" class="nav-item" data-i18n="nav_home">Baş sahypa</a>
+            <a href="hyzmatlar/hyzmatlar.html" class="nav-item" data-i18n="nav_services">Hyzmatlar</a>
+            <a href="biz-barada/biz-barada.html" class="nav-item" data-i18n="nav_about">Biz Barada</a>
+            <a href="yerine-yetiren-proektler/yerine-yetiren-proektler.html" class="nav-item" data-i18n="nav_completed">Durmuşa geçirilen proýektlerimiz</a>
+            <a href="habarlasmak.html" class="nav-item" data-i18n="nav_contact">Habarlaşmak</a>
+
+            <div class="lang-switch">
+                <button class="active" data-lang="tk" type="button">TK</button>
+                <button data-lang="ru" type="button">RU</button>
+                <button data-lang="en" type="button">EN</button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div>
+                    <h1 class="hero-title" id="heroTitle"><span class="gold">YM</span>ARAT</h1>
+                    <span class="hero-title-sub" id="heroSub">DESIGN STUDIO</span>
+                </div>
+                <div class="hero-tagline" id="heroTagline">
+                    <span>HYYALDAN</span>
+                    <span>HAKYKATA</span>
+                </div>
+                <div class="hero-divider" id="heroDivider"></div>
+                <p class="hero-desc" id="heroDesc" data-i18n="home_hero_desc">Binagärlik we içerki dizaýn boýunça innowatiw, estetik we funksional çözgütler.</p>
+                <div class="hero-actions">
+                    <a href="#services" class="hero-btn" id="heroBtn" data-i18n="home_hero_btn">Öwreniň</a>
+                    <div class="hero-scroll" id="heroScroll">
+                        <span data-i18n="home_hero_scroll">Aşak</span>
+                        <div class="line"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services">
+        <div class="container">
+            <div class="section-label reveal text-center" data-i18n="home_services_label">Hyzmatlar</div>
+            <h2 class="section-title text-center reveal reveal-delay-1"><span data-i18n="home_services_title_1">Biz näme</span> <span class="gold" data-i18n="home_services_title_2">edýäris</span></h2>
+            <p class="section-desc text-center mx-auto reveal reveal-delay-2" style="max-width:600px;" data-i18n="home_services_desc">Ýerli we halkara derejesinde ýokary hilli binagärlik we dizaýn hyzmatlary.</p>
+            <div class="services-grid">
+                <a href="hyzmatlar/icerki/icerki.html" class="service-card reveal reveal-delay-1">
+                    <div class="card-content">
+                        <h3 data-i18n="home_service_1_title">Içki Dizaýn</h3>
+                        <p data-i18n="home_service_1_desc">Ýaşaýyş we jemgyýetçilik ýerleri üçin estetiki we funksional içerki çözgütler.</p>
+                    </div>
+                </a>
+                <a href="hyzmatlar/dasky/dasky.html" class="service-card reveal reveal-delay-2">
+                    <div class="card-content">
+                        <h3 data-i18n="home_service_2_title">Daşky Dizaýn</h3>
+                        <p data-i18n="home_service_2_desc">Binalaryň daşky görnüşi, fasadlar we ýerleşiş çözgütleri.</p>
+                    </div>
+                </a>
+                <a href="hyzmatlar/plan/plan.html" class="service-card reveal reveal-delay-3">
+                    <div class="card-content">
+                        <h3 data-i18n="home_service_3_title">Binagärlik Planlaşdyrma</h3>
+                        <p data-i18n="home_service_3_desc">Bina planlary, konstruksiýa çyzgylary we inženerçilik çözgütleri.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="icon-cta-wrap reveal">
+                <a href="hyzmatlar/hyzmatlar.html" class="icon-cta" aria-label="Hyzmatlar">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+        <div class="container">
+            <div class="section-label reveal" data-i18n="home_about_label">Biz barada</div>
+            <div class="about-grid">
+                <div class="about-text reveal reveal-delay-1">
+                    <h2 class="section-title"><span data-i18n="home_about_title_1">Binagärlik we</span> <span class="gold" data-i18n="home_about_title_2">dizaýn</span> <span data-i18n="home_about_title_3">studiýasy</span></h2>
+                    <p data-i18n="home_about_p1">YMARAT Design, ýaşaýyş we iş ýerleri üçin özboluşly we funksional çözgütler döredýän binagärlik we içerki dizaýn studiýasydyr. Her bir taslama aýratyn çemeleşme we döredijilikli pikirlenmäni talap edýär.</p>
+                    <p data-i18n="home_about_p2">Binanyň daşky görnüşinden başlap, içerki giňişligiň her bir jikme-jikligine çenli ähli zady bir bitewi stil we rahatlyk bilen birleşdirýäris. Maksadymyz — müşderiniň isleglerini ýokary hilli binagärlik diline öwürmek.</p>
+                    <p data-i18n="home_about_p3">YMARAT bilen mekanyňyz täze many we gözellik gazanýar.</p>
+                </div>
+                <div class="about-image reveal reveal-delay-2">
+                    <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=800&q=80" alt="Içerki dizaýn" loading="lazy" />
+                </div>
+            </div>
+            <div class="icon-cta-wrap reveal">
+                <a href="biz-barada/biz-barada.html" class="icon-cta" aria-label="Biz barada">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-label reveal text-center" data-i18n="home_contact_label">Habarlaşmak</div>
+            <h2 class="section-title text-center reveal reveal-delay-1"><span data-i18n="home_contact_title_1">Bize</span> <span class="gold" data-i18n="home_contact_title_2">ýazyň</span></h2>
+            <p class="section-desc text-center mx-auto reveal reveal-delay-2" style="max-width:500px;" data-i18n="home_contact_desc">Taslamaňyz barada pikir almak üçin bize habarlaşyň.</p>
+            <div class="contact-wrapper">
+                <div class="contact-info reveal reveal-delay-1">
+                    <h3>YMARAT Design</h3>
+                    <p data-i18n="home_contact_text">Binagärlik we dizaýn boýunça ýöriteleşen studiýa. Her bir taslama üçin innowatiw we estetiki çözgütler.</p>
+                    <div class="detail"><span class="emoji">📍</span> <span data-i18n="home_contact_address">Balkanabat 132-35, Türkmenistan</span></div>
+                    <div class="detail"><span class="emoji">📞</span> <span>+993 61 344800</span></div>
+                    <div class="detail"><span class="emoji">✉️</span> <span>info@ymarat.design</span></div>
+                    <div class="socials">
+                        <a href="https://www.instagram.com/ymarat_design" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                        <a href="https://www.tiktok.com/@ymarat_design" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg></a>
+                        <a href="mailto:sbayrammamedow@gmail.com" aria-label="Gmail"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><path d="M22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
+                        <a href="https://wa.me/99361344800" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="brand">YM<span class="gold">ARAT</span></div>
+            <p>© 2026 YMARAT Design. <span data-i18n="footer_rights">Ähli hukuklar goralan.</span></p>
+            <div class="footer-links">
+                <a href="#hero" data-i18n="nav_home">Baş sahypa</a>
+                <a href="hyzmatlar/hyzmatlar.html" data-i18n="nav_services">Hyzmatlar</a>
+                <a href="biz-barada/biz-barada.html" data-i18n="nav_about">Biz Barada</a>
+                <a href="yerine-yetiren-proektler/yerine-yetiren-proektler.html" data-i18n="nav_completed">Durmuşa geçirilen proýektlerimiz</a>
+                <a href="habarlasmak.html" data-i18n="nav_contact">Habarlaşmak</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="lang.js"></script>
+    <script>
+        (function(){
+            'use strict';
+
+            const oLogo = document.getElementById('openingLogo');
+            const oBrand = document.getElementById('openingBrand');
+            const oSub = document.getElementById('openingSub');
+            const oOverlay = document.getElementById('opening-overlay');
+
+            setTimeout(() => oLogo.classList.add('show'), 80);
+            setTimeout(() => oBrand.classList.add('show'), 500);
+            setTimeout(() => oSub.classList.add('show'), 750);
+            setTimeout(() => {
+                oOverlay.classList.add('hidden');
+                setTimeout(() => oOverlay.classList.add('gone'), 700);
+                revealHero();
+                observeReveals();
+            }, 1350);
+
+            function revealHero(){
+                const t = document.getElementById('heroTitle');
+                const s = document.getElementById('heroSub');
+                const g = document.getElementById('heroTagline');
+                const d = document.getElementById('heroDivider');
+                const desc = document.getElementById('heroDesc');
+                const b = document.getElementById('heroBtn');
+                const sc = document.getElementById('heroScroll');
+                setTimeout(() => t.classList.add('show'), 150);
+                setTimeout(() => s.classList.add('show'), 300);
+                setTimeout(() => g.classList.add('show'), 500);
+                setTimeout(() => d.classList.add('show'), 700);
+                setTimeout(() => desc.classList.add('show'), 900);
+                setTimeout(() => b.classList.add('show'), 1050);
+                setTimeout(() => sc.classList.add('show'), 1200);
+            }
+
+            function observeReveals(){
+                const els = document.querySelectorAll('.reveal');
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+                }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+                els.forEach(el => obs.observe(el));
+            }
+
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                header.style.background = window.scrollY > 60 ? 'rgba(248,247,244,.96)' : 'rgba(248,247,244,.88)';
+            });
+
+            const menuToggle = document.getElementById('menuToggle');
+            const sidePanel = document.getElementById('sidePanel');
+            const menuOverlay = document.getElementById('menuOverlay');
+            const closePanel = document.getElementById('closePanel');
+            const body = document.body;
+
+            function openPanel(){
+                menuToggle.classList.add('active');
+                sidePanel.classList.add('open');
+                menuOverlay.classList.add('active');
+                body.classList.add('noscroll');
+                const items = sidePanel.querySelectorAll('.nav-item');
+                items.forEach((item, i) => {
+                    setTimeout(() => item.classList.add('visible'), i * 60);
+                });
+            }
+            function closePanelFn(){
+                menuToggle.classList.remove('active');
+                sidePanel.classList.remove('open');
+                menuOverlay.classList.remove('active');
+                body.classList.remove('noscroll');
+                sidePanel.querySelectorAll('.nav-item').forEach(el => el.classList.remove('visible'));
+            }
+            menuToggle.addEventListener('click', openPanel);
+            closePanel.addEventListener('click', closePanelFn);
+            menuOverlay.addEventListener('click', closePanelFn);
+            document.addEventListener('keydown', (e) => {
+                if(e.key === 'Escape' && sidePanel.classList.contains('open')) closePanelFn();
+            });
+            sidePanel.querySelectorAll('a').forEach(a => {
+                a.addEventListener('click', () => closePanelFn());
+            });
+
+            document.getElementById('heroScroll')?.addEventListener('click', () => {
+                document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+            });
+
+        })();
+    </script>
+</body>
+</html>

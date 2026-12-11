@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1b4332" />
+    <meta name="description" content="YMARAT Design Studio - Toý Mekany" />
+    <title>YMARAT | Toý Mekany</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231b4332'/%3E%3Ctext x='50' y='68' font-family='Georgia, serif' font-size='60' font-weight='bold' fill='%23f8f7f4' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
+        body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f8f7f4;color:#0d0d0d;line-height:1.6;min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+        body.noscroll{overflow:hidden!important;height:100vh}
+        body.modal-open{overflow:hidden}
+        a{text-decoration:none;color:inherit}
+        ul{list-style:none}
+        img{max-width:100%;height:auto;display:block}
+        .container{width:100%;max-width:1300px;margin:0 auto;padding:0 clamp(16px,4vw,24px)}
+        ::-webkit-scrollbar{width:5px}
+        ::-webkit-scrollbar-track{background:#e0e8e2}
+        ::-webkit-scrollbar-thumb{background:#1b4332;border-radius:3px}
+
+        header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:clamp(14px,3vw,18px) 0;background:rgba(248,247,244,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(27,67,50,.12)}
+        header .container{display:flex;align-items:center;justify-content:space-between}
+        .brand{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(20px,5vw,24px);letter-spacing:2px;color:#0d0d0d}
+        .brand .gold{color:#1b4332}
+
+        .menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s ease;z-index:1000;pointer-events:none}
+        .menu-overlay.active{opacity:1;visibility:visible;pointer-events:auto}
+        .side-panel{position:fixed;top:0;right:0;width:min(360px,88vw);height:100vh;height:100dvh;background:#f8f7f4;box-shadow:-8px 0 40px rgba(0,0,0,.1);z-index:1001;transform:translateX(100%);transition:transform .5s cubic-bezier(.25,.46,.45,.94);padding:clamp(70px,15vw,80px) clamp(18px,5vw,28px) 30px;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;pointer-events:none}
+        .side-panel.open{transform:translateX(0);pointer-events:auto}
+        .side-panel .close-btn{position:absolute;top:18px;right:20px;font-size:30px;background:none;border:none;color:#0d0d0d;cursor:pointer;transition:transform .3s;line-height:1;padding:4px;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+        .side-panel .close-btn:hover{transform:rotate(90deg)}
+        .side-panel nav{display:flex;flex-direction:column;gap:6px;flex:1;justify-content:center}
+        .nav-item{display:block;padding:9px 0;font-size:clamp(17px,4.5vw,20px);font-weight:400;color:#0d0d0d;letter-spacing:.5px;opacity:0;transform:translateX(20px);transition:opacity .5s ease,transform .5s ease,color .3s}
+        .nav-item.visible{opacity:1;transform:translateX(0)}
+        .nav-item:hover{color:#1b4332}
+        .nav-item.active-page{color:#1b4332;font-weight:600}
+        .side-panel .lang-switch{display:flex;gap:8px;margin-top:24px;justify-content:center}
+        .side-panel .lang-switch button{background:transparent;border:1px solid #c5d0c8;color:#5f6b62;font-size:12px;font-weight:600;padding:8px 16px;border-radius:4px;cursor:pointer;transition:all .3s;text-transform:uppercase;font-family:inherit}
+        .side-panel .lang-switch button.active{background:#1b4332;color:#f8f7f4;border-color:#1b4332}
+        .side-panel .lang-switch button:hover:not(.active){border-color:#1b4332;color:#0d0d0d}
+        .menu-toggle{display:flex;flex-direction:column;justify-content:center;align-items:center;width:40px;height:40px;gap:5px;cursor:pointer;background:transparent;border:none;padding:6px;z-index:1002;position:relative}
+        .menu-toggle span{display:block;width:24px;height:2px;background:#0d0d0d;border-radius:2px;transition:all .3s ease-in-out;transform-origin:center}
+        .menu-toggle.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+        .menu-toggle.active span:nth-child(2){opacity:0;transform:translateX(-10px)}
+        .menu-toggle.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+        #main-content{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-top:clamp(60px,14vw,80px);position:relative;z-index:1;padding-bottom:100px}
+
+        .hall-container{display:none}
+        .hall-container.active{display:block;animation:fadeInHall .7s cubic-bezier(.22,1,.36,1)}
+        @keyframes fadeInHall{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+        .house-hero{position:relative;min-height:clamp(400px,70vh,700px);display:flex;align-items:center;overflow:hidden;margin-bottom:clamp(30px,6vw,60px)}
+        .house-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+        .house-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,13,13,.9) 0%,rgba(80,40,50,.6) 50%,rgba(13,13,13,.4) 100%)}
+        .house-hero .container{position:relative;z-index:1;width:100%}
+        .house-hero-content{max-width:700px;padding:clamp(30px,6vw,60px) 0}
+        .house-hero-label{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:#e8b5b0;font-weight:500;margin-bottom:18px;display:flex;align-items:center;gap:16px}
+        .house-hero-label::before{content:'';width:50px;height:1px;background:#e8b5b0}
+        .house-hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,7vw,88px);font-weight:900;color:#f8f7f4;line-height:1;letter-spacing:-2px;margin-bottom:20px}
+        .house-hero h1 .accent{color:#e8b5b0;font-style:italic}
+        .house-hero p{color:rgba(248,247,244,.85);font-size:clamp(14px,3vw,18px);font-weight:300;line-height:1.7;max-width:500px;margin-bottom:32px}
+        .house-hero-meta{display:flex;gap:clamp(20px,4vw,40px);flex-wrap:wrap;padding-top:24px;border-top:1px solid rgba(255,255,255,.15)}
+        .house-hero-meta .meta-item{color:#f8f7f4}
+        .house-hero-meta .meta-item .meta-label{display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#e8b5b0;margin-bottom:4px}
+        .house-hero-meta .meta-item .meta-value{font-family:'Playfair Display',Georgia,serif;font-size:clamp(16px,3.5vw,22px);font-weight:700}
+
+        .house-intro{padding:clamp(30px,6vw,60px) 0;text-align:center}
+        .house-intro .section-label{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:#1b4332;font-weight:500;margin-bottom:14px}
+        .house-intro h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,5vw,44px);font-weight:700;color:#0d0d0d;margin-bottom:18px;line-height:1.2}
+        .house-intro h2 .gold{color:#1b4332;font-style:italic}
+        .house-intro p{color:#2c3a2e;font-size:clamp(14px,3vw,16px);line-height:1.9;font-weight:300;max-width:680px;margin:0 auto}
+        .house-intro-divider{width:60px;height:2px;background:#1b4332;margin:24px auto 0}
+
+        .house-gallery{padding:0 0 clamp(40px,8vw,80px);max-width:1400px;margin:0 auto;width:100%;padding-left:clamp(16px,4vw,24px);padding-right:clamp(16px,4vw,24px)}
+        .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:16px}
+        .gallery-item{position:relative;overflow:hidden;border-radius:14px;cursor:pointer;background:#e8e0d6;opacity:0;transform:translateY(30px) scale(.96);transition:all .7s cubic-bezier(.22,1,.36,1);box-shadow:0 6px 20px rgba(13,13,13,.06)}
+        .hall-container.active .gallery-item.visible{opacity:1;transform:translateY(0) scale(1)}
+        .gallery-item:hover{box-shadow:0 20px 50px rgba(27,67,50,.25);z-index:3}
+        .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+        .gallery-item:hover img{transform:scale(1.08)}
+        .gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,13,.75) 0%,transparent 50%);opacity:0;transition:opacity .4s;pointer-events:none}
+        .gallery-item:hover::after{opacity:1}
+        .gallery-item .gallery-overlay{position:absolute;bottom:0;left:0;right:0;padding:20px;color:#f8f7f4;z-index:2;opacity:0;transform:translateY(10px);transition:all .4s;pointer-events:none}
+        .gallery-item:hover .gallery-overlay{opacity:1;transform:translateY(0)}
+        .gallery-item .gallery-overlay .gallery-num{font-size:11px;letter-spacing:3px;color:#e8b5b0;font-weight:500;margin-bottom:4px}
+        .gallery-item .gallery-overlay .gallery-title{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:700}
+        .gallery-item .gallery-overlay .gallery-zoom{position:absolute;top:20px;right:20px;width:36px;height:36px;border-radius:50%;background:rgba(248,247,244,.95);display:flex;align-items:center;justify-content:center;color:#1b4332;font-size:18px;transform:scale(.6);transition:transform .4s}
+        .gallery-item:hover .gallery-overlay .gallery-zoom{transform:scale(1)}
+        .gallery-item.g-tall{grid-row:span 2}
+        .gallery-item.g-wide{grid-column:span 2}
+        .gallery-item.g-big{grid-column:span 2;grid-row:span 2}
+        .gallery-item.g-normal{grid-column:span 1;grid-row:span 1}
+
+        .hall-nav{padding:clamp(30px,6vw,60px) clamp(16px,4vw,24px);background:linear-gradient(135deg,#1b4332 0%,#2d5a44 50%,#3d7a5a 100%);border-radius:clamp(24px,5vw,40px);margin:0 clamp(16px,4vw,24px) clamp(30px,6vw,60px);position:relative;overflow:hidden;text-align:center}
+        .hall-nav::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(232,181,176,.15) 0%,transparent 70%);pointer-events:none}
+        .hall-nav-inner{position:relative;z-index:1;max-width:600px;margin:0 auto}
+        .hall-progress{font-family:'Playfair Display',Georgia,serif;font-size:clamp(14px,3vw,16px);letter-spacing:4px;color:#a8d5b5;margin-bottom:20px;font-weight:600}
+        .hall-progress .current{color:#f8f7f4;font-size:clamp(18px,4vw,22px)}
+        .hall-progress .sep{margin:0 6px;opacity:.5}
+        .hall-progress .total{opacity:.7}
+        .next-hall-label{display:block;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:#e8b5b0;margin-bottom:12px;font-weight:500}
+        .next-hall-btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:clamp(16px,3.5vw,20px) clamp(28px,6vw,44px);background:#f8f7f4;color:#0d0d0d;border:none;border-radius:50px;font-family:'Inter',sans-serif;font-size:clamp(14px,3vw,16px);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .4s cubic-bezier(.22,1,.36,1);box-shadow:0 12px 32px rgba(0,0,0,.25);position:relative;overflow:hidden}
+        .next-hall-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#e8b5b0 0%,#d4a054 100%);transform:translateX(-101%);transition:transform .5s cubic-bezier(.22,1,.36,1);z-index:0}
+        .next-hall-btn:hover{color:#f8f7f4;box-shadow:0 16px 44px rgba(0,0,0,.35);transform:translateY(-3px)}
+        .next-hall-btn:hover::before{transform:translateX(0)}
+        .next-hall-btn:active{transform:translateY(-1px)}
+        .next-hall-btn > *{position:relative;z-index:1}
+        .next-hall-btn .btn-text{white-space:nowrap}
+        .next-hall-btn .btn-arrow{width:20px;height:20px;flex-shrink:0;transition:transform .4s ease}
+        .next-hall-btn:hover .btn-arrow{transform:translateX(6px)}
+        .next-hall-btn svg{width:100%;height:100%;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+        .lightbox{position:fixed;inset:0;background:rgba(13,13,13,.96);z-index:10000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s ease;padding:20px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+        .lightbox.active{opacity:1;visibility:visible}
+        .lightbox-img-wrap{max-width:95vw;max-height:90vh;position:relative;transform:scale(.85);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+        .lightbox.active .lightbox-img-wrap{transform:scale(1)}
+        .lightbox-img-wrap img{max-width:100%;max-height:90vh;width:auto;height:auto;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6);object-fit:contain}
+        .lightbox-close{position:absolute;top:-50px;right:0;width:40px;height:40px;border-radius:50%;background:rgba(248,247,244,.15);color:#f8f7f4;border:1px solid rgba(248,247,244,.2);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;line-height:1;font-family:inherit}
+        .lightbox-close:hover{background:rgba(248,247,244,.25);transform:rotate(90deg)}
+        .lightbox-caption{position:absolute;bottom:-40px;left:0;right:0;text-align:center;color:#f8f7f4;font-family:'Playfair Display',Georgia,serif;font-size:16px;letter-spacing:1px}
+
+        .back-btn-wrapper{position:fixed;bottom:max(24px,env(safe-area-inset-bottom,24px));right:max(20px,env(safe-area-inset-right,20px));z-index:999;transition:opacity .35s ease,transform .35s ease}
+        .back-btn-wrapper.hidden{opacity:0;transform:translateY(24px);pointer-events:none}
+        .back-btn-wrapper .back-btn{display:inline-flex;align-items:center;gap:8px;background:#1b4332;color:#f8f7f4;border:none;padding:13px 24px;border-radius:40px;font-size:14px;font-weight:600;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 24px rgba(27,67,50,.4);font-family:'Inter',sans-serif;text-decoration:none;transition:background .3s,transform .3s,box-shadow .3s}
+        .back-btn-wrapper .back-btn:hover{background:#0f2c20;transform:translateY(-3px);box-shadow:0 14px 32px rgba(27,67,50,.5)}
+        .back-btn-wrapper .back-btn svg{width:18px;height:18px;flex-shrink:0}
+
+        footer{background:#f8f7f4;border-top:1px solid #d5ddd6;padding:32px 0 24px;width:100%;position:relative;z-index:2}
+        footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+        footer .brand{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:18px;letter-spacing:2px}
+        footer .brand .gold{color:#1b4332}
+        footer p{color:#6b7a6f;font-size:13px}
+        footer .footer-links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+        footer .footer-links a{color:#6b7a6f;font-size:13px;transition:color .3s}
+        footer .footer-links a:hover{color:#1b4332}
+
+        .reveal{opacity:0;transform:translateY(40px);transition:all .8s ease}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+
+        @media (max-width:992px){.gallery-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:180px}}
+        @media (max-width:768px){
+            .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:12px}
+            .gallery-item.g-wide{grid-column:span 2}
+            .gallery-item.g-big{grid-column:span 2;grid-row:span 2}
+            .gallery-item.g-tall{grid-row:span 2}
+            footer .container{flex-direction:column;text-align:center}
+            .back-btn-wrapper{bottom:20px;right:16px}
+            .back-btn-wrapper .back-btn{padding:11px 20px;font-size:13px}
+            .next-hall-btn{padding:14px 28px;font-size:13px;letter-spacing:1px}
+        }
+        @media (max-width:480px){
+            .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px;gap:10px}
+            .gallery-item.g-wide,.gallery-item.g-big{grid-column:span 2}
+            .gallery-item.g-big{grid-row:span 2}
+            .gallery-item.g-tall{grid-row:span 1}
+            .gallery-item.g-normal{grid-column:span 1}
+            .house-hero-meta{gap:16px}
+            .next-hall-btn{padding:13px 22px;font-size:12px;letter-spacing:.8px;gap:10px}
+            .next-hall-btn .btn-arrow{width:16px;height:16px}
+            .lightbox-close{top:-44px}
+        }
+        @supports (-webkit-touch-callout:none){
+            body{min-height:-webkit-fill-available}
+            #main-content{min-height:-webkit-fill-available}
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <a href="../../index.html" class="brand">YM<span class="gold">ARAT</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menýu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="side-panel" id="sidePanel">
+        <button class="close-btn" id="closePanel" aria-label="Ýap">&times;</button>
+        <nav id="panelNav">
+            <a href="../../index.html" class="nav-item" data-i18n="nav_home">Baş sahypa</a>
+            <a href="../hyzmatlar.html" class="nav-item active-page" data-i18n="nav_services">Hyzmatlar</a>
+            <a href="../../biz-barada/biz-barada.html" class="nav-item" data-i18n="nav_about">Biz Barada</a>
+            <a href="../../yerine-yetiren-proektler/yerine-yetiren-proektler.html" class="nav-item" data-i18n="nav_completed">Durmuşa geçirilen proýektlerimiz</a>
+            <a href="../../habarlasmak.html" class="nav-item" data-i18n="nav_contact">Habarlaşmak</a>
+            <div class="lang-switch">
+                <button class="active" data-lang="tk" type="button">TK</button>
+                <button data-lang="ru" type="button">RU</button>
+                <button data-lang="en" type="button">EN</button>
+            </div>
+        </nav>
+    </div>
+
+    <div id="main-content">
+
+        <!-- HALL 1 -->
+        <div class="hall-container active" data-hall="1">
+            <section class="house-hero">
+                <div class="house-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1600&q=80');"></div>
+                <div class="container">
+                    <div class="house-hero-content">
+                        <h1><span data-i18n="toy_hall_1_name_1">Bagt Mekany</span> <span class="accent" data-i18n="toy_hall_1_name_2">Toý Zaly</span></h1>
+                        <p data-i18n="toy_hall_1_desc">Gumdagyn merkezinde ýerleşýän bu toý zaly, däp-dessurlary we häzirki zaman estetikasyny birleşdirýär. Altyn reňkli bezegler, giň sahnasy we myhmanlara aýratyn üns — bu ýerde her toý ýatdan çykmajak pursada öwrülýär.</p>
+                        <div class="house-hero-meta">
+                            <div class="meta-item"><span class="meta-label" data-i18n="evler_meta_location_label">Ýerleşiş</span><span class="meta-value" data-i18n="toy_hall_1_location">Gumdag</span></div>
+                            <div class="meta-item"><span class="meta-label" data-i18n="evler_meta_area_label">Meýdany</span><span class="meta-value" data-i18n="toy_hall_1_area">-</span></div>
+                            <div class="meta-item"><span class="meta-label" data-i18n="evler_meta_year_label">Ýyly</span><span class="meta-value" data-i18n="toy_hall_1_year">-</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="house-intro">
+                <div class="container">
+                    <h2 class="reveal"><span data-i18n="toy_intro_title_1">Romatika we</span> <span class="gold" data-i18n="toy_intro_title_2">dabaralar</span></h2>
+                    <p class="reveal" data-i18n="toy_intro_desc">Bu toý zallary toý gijesiniň her pursadyny ýatdan çykmajak edýär. Zäherli çyralar, gül düzümleri, zergär bezegleri we akylly ýagtylyk bu ýerde gözellik bilen däp-dessurlary birleşdirýär. Şu galereýada işimiziň iň gözel pursatlaryny görkezýäris.</p>
+                    <div class="house-intro-divider reveal"></div>
+                </div>
+            </section>
+            <section class="house-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">01</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-tall"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">02</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-wide"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=900&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">03</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-big"><img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=1000&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">04</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">05</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">06</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">07</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-wide"><img src="https://images.unsplash.com/photo-1544078751-58fee2d8a03b?w=900&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">08</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-big"><img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=1000&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">09</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-tall"><img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=700&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">10</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">11</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">12</div><div class="gallery-zoom">+</div></div></div>
+                </div>
+            </section>
+            <section class="hall-nav">
+                <div class="hall-nav-inner">
+                    <div class="hall-progress"><span class="current">01</span><span class="sep">/</span><span class="total">04</span></div>
+                    <span class="next-hall-label" data-i18n="next_hall_label">Indiki toý zaly</span>
+                    <button class="next-hall-btn" data-next="2" type="button"><span class="btn-text" data-i18n="toy_hall_2_name_full">Deniz Toý Zaly</span><span class="btn-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
+                </div>
+            </section>
+        </div>
+
+        <!-- HALL 2 -->
+        <div class="hall-container" data-hall="2">
+            <section class="house-hero">
+                <div class="house-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80');"></div>
+                <div class="container">
+                    <div class="house-hero-content">
+                        <h1><span data-i18n="toy_hall_2_name_1">Deniz</span> <span class="accent" data-i18n="toy_hall_2_name_2">Toý Zaly</span></h1>
+                        <p data-i18n="toy_hall_2_desc">Balkanabadyň iň gözel ýerinde ýerleşýän Deňiz Toý Zaly, mylaýym reňkleri we ýumşak ýagtylygy bilen romantik toýlary üçin aýratyn döredildi. Her bir jikme-jiklik söýgi we bagt nyşanyny berýär.</p>
+                        <div class="house-hero-meta">
+                            <div class="meta-item"><span class="meta-label" data-i18n="evler_meta_location_label">Ýerleşiş</span><span class="meta-value" data-i18n="toy_hall_2_location">Balkanabat</span></div>
+                            <div class="meta-item"><span class="meta-label" data-i18n="evler_meta_area_label">Meýdany</span><span class="meta-value" data-i18n="toy_hall_2_area">-</span></div>
+                            <div class="meta-item"><span class="meta-label" data-i18n="evler_meta_year_label">Ýyly</span><span class="meta-value" data-i18n="toy_hall_2_year">-</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="house-intro">
+                <div class="container">
+                    <h2 class="reveal"><span data-i18n="toy_intro_title_1">Romatika we</span> <span class="gold" data-i18n="toy_intro_title_2">dabaralar</span></h2>
+                    <p class="reveal" data-i18n="toy_intro_desc">Bu toý zallary toý gijesiniň her pursadyny ýatdan çykmajak edýär. Zäherli çyralar, gül düzümleri, zergär bezegleri we akylly ýagtylyk bu ýerde gözellik bilen däp-dessurlary birleşdirýär. Şu galereýada işimiziň iň gözel pursatlaryny görkezýäris.</p>
+                    <div class="house-intro-divider reveal"></div>
+                </div>
+            </section>
+            <section class="house-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item g-big"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1000&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">01</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">02</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-tall"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=700&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">03</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">04</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-wide"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">05</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">06</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">07</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-wide"><img src="https://images.unsplash.com/photo-1544078751-58fee2d8a03b?w=900&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">08</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-big"><img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=1000&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">09</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-tall"><img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=700&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">10</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">11</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">12</div><div class="gallery-zoom">+</div></div></div>
+                </div>
+            </section>
+            <section class="hall-nav">
+                <div class="hall-nav-inner">
+                    <div class="hall-progress"><span class="current">02</span><span class="sep">/</span><span class="total">04</span></div>
+                    <span class="next-hall-label" data-i18n="next_hall_label">Indiki toý zaly</span>
+                    <button class="next-hall-btn" data-next="3" type="button"><span class="btn-text" data-i18n="toy_hall_3_name_full">Bagt yoly Toý Zaly</span><span class="btn-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
+                </div>
+            </section>
+        </div>
+
+        <!-- HALL 3 -->
+        <div class="hall-container" data-hall="3">
+            <section class="house-hero">
+                <div class="house-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1600&q=80');"></div>
+                <div class="container">
+                    <div class="house-hero-content">
+                        <h1><span data-i18n="toy_hall_3_name_1">Bagt yoly</span> <span class="accent" data-i18n="toy_hall_3_name_2">Toý Zaly</span></h1>
+                        <p data-i18n="toy_hall_3_desc">Jebeliň iň uly toý zallaryndan biri bolan Bagt ýoly Toý Zaly, giň sahnasy we ajaýyp gül düzümleri bilen tapawutlanýar. Däp-dessurlaryň we häzirki zaman dizaýnynyň utgaşmasy bu ýerde aýratyn ýagşy duýulýar.</p>
+                        <div class="house-hero-meta">
+                            <div class="meta-item"><span class="meta-label" data-i18n="evler_meta_location_label">Ýerleşiş</span><span class="meta-value" data-i18n="toy_hall_3_location">Jebel</span></div>
+                            <div class="meta-item"><span class="meta-label" data-i18n="evler_meta_area_label">Meýdany</span><span class="meta-value" data-i18n="toy_hall_3_area">-</span></div>
+                            <div class="meta-item"><span class="meta-label" data-i18n="evler_meta_year_label">Ýyly</span><span class="meta-value" data-i18n="toy_hall_3_year">-</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="house-intro">
+                <div class="container">
+                    <h2 class="reveal"><span data-i18n="toy_intro_title_1">Romatika we</span> <span class="gold" data-i18n="toy_intro_title_2">dabaralar</span></h2>
+                    <p class="reveal" data-i18n="toy_intro_desc">Bu toý zallary toý gijesiniň her pursadyny ýatdan çykmajak edýär. Zäherli çyralar, gül düzümleri, zergär bezegleri we akylly ýagtylyk bu ýerde gözellik bilen däp-dessurlary birleşdirýär. Şu galereýada işimiziň iň gözel pursatlaryny görkezýäris.</p>
+                    <div class="house-intro-divider reveal"></div>
+                </div>
+            </section>
+            <section class="house-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item g-wide"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1000&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">01</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">02</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-tall"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">03</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-big"><img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=1000&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">04</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">05</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">06</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">07</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-wide"><img src="https://images.unsplash.com/photo-1544078751-58fee2d8a03b?w=900&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">08</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-big"><img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=1000&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">09</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-tall"><img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=700&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">10</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">11</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">12</div><div class="gallery-zoom">+</div></div></div>
+                </div>
+            </section>
+            <section class="hall-nav">
+                <div class="hall-nav-inner">
+                    <div class="hall-progress"><span class="current">03</span><span class="sep">/</span><span class="total">04</span></div>
+                    <span class="next-hall-label" data-i18n="next_hall_label">Indiki toý zaly</span>
+                    <button class="next-hall-btn" data-next="4" type="button"><span class="btn-text" data-i18n="toy_hall_4_name_full">Naýbaşy Toý Zaly</span><span class="btn-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
+                </div>
+            </section>
+        </div>
+
+        <!-- HALL 4 (SONUNCU — 04/04) -->
+        <div class="hall-container" data-hall="4">
+            <section class="house-hero">
+                <div class="house-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=1600&q=80');"></div>
+                <div class="container">
+                    <div class="house-hero-content">
+                        <h1><span data-i18n="toy_hall_4_name_1">Naýbaşy</span> <span class="accent" data-i18n="toy_hall_4_name_2">Toý Zaly</span></h1>
+                        <p data-i18n="toy_hall_4_desc">Balkanabat şäherinde ýerleşýän Naýbaşy Toý Zaly, özüniň ajaýyp sahnasy we giň myhman stollary bilen meşhurdyr. Bu ýerde geçirilýän her toý — bu aýratyn dabaraly çäre bolup galýar.</p>
+                        <div class="house-hero-meta">
+                            <div class="meta-item"><span class="meta-label" data-i18n="evler_meta_location_label">Ýerleşiş</span><span class="meta-value" data-i18n="toy_hall_4_location">Balkanabat</span></div>
+                            <div class="meta-item"><span class="meta-label" data-i18n="evler_meta_area_label">Meýdany</span><span class="meta-value" data-i18n="toy_hall_4_area">-</span></div>
+                            <div class="meta-item"><span class="meta-label" data-i18n="evler_meta_year_label">Ýyly</span><span class="meta-value" data-i18n="toy_hall_4_year">-</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="house-intro">
+                <div class="container">
+                    <h2 class="reveal"><span data-i18n="toy_intro_title_1">Romatika we</span> <span class="gold" data-i18n="toy_intro_title_2">dabaralar</span></h2>
+                    <p class="reveal" data-i18n="toy_intro_desc">Bu toý zallary toý gijesiniň her pursadyny ýatdan çykmajak edýär. Zäherli çyralar, gül düzümleri, zergär bezegleri we akylly ýagtylyk bu ýerde gözellik bilen däp-dessurlary birleşdirýär. Şu galereýada işimiziň iň gözel pursatlaryny görkezýäris.</p>
+                    <div class="house-intro-divider reveal"></div>
+                </div>
+            </section>
+            <section class="house-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item g-big"><img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=1000&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">01</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">02</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-tall"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=700&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">03</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">04</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-wide"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">05</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">06</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">07</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-wide"><img src="https://images.unsplash.com/photo-1544078751-58fee2d8a03b?w=900&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">08</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-big"><img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=1000&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">09</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-tall"><img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=700&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">10</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">11</div><div class="gallery-zoom">+</div></div></div>
+                    <div class="gallery-item g-normal"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80"  loading="lazy" /><div class="gallery-overlay"><div class="gallery-num">12</div><div class="gallery-zoom">+</div></div></div>
+                </div>
+            </section>
+            <section class="hall-nav">
+                <div class="hall-nav-inner">
+                    <div class="hall-progress"><span class="current">04</span><span class="sep">/</span><span class="total">04</span></div>
+                    <span class="next-hall-label" data-i18n="back_to_first_label">Başdan başla</span>
+                    <button class="next-hall-btn" data-next="1" type="button"><span class="btn-text" data-i18n="toy_hall_1_name_full">Bagt Mekany Toý Zaly</span><span class="btn-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+    <div class="back-btn-wrapper" id="backBtnWrapper">
+        <a href="icerki.html" class="back-btn" id="backBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <span data-i18n="nav_interior">Içki Dizaýn</span>
+        </a>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-img-wrap">
+            <button class="lightbox-close" id="lightboxClose" aria-label="Ýap">&times;</button>
+            <img src="" alt="" id="lightboxImg" />
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="brand">YM<span class="gold">ARAT</span></div>
+            <p>© 2026 YMARAT Design. <span data-i18n="footer_rights">Ähli hukuklar goralan.</span></p>
+            <div class="footer-links">
+                <a href="../../index.html" data-i18n="nav_home">Baş sahypa</a>
+                <a href="../hyzmatlar.html" data-i18n="nav_services">Hyzmatlar</a>
+                <a href="../../biz-barada/biz-barada.html" data-i18n="nav_about">Biz Barada</a>
+                <a href="../../yerine-yetiren-proektler/yerine-yetiren-proektler.html" data-i18n="nav_completed">Durmuşa geçirilen proýektlerimiz</a>
+                <a href="../../habarlasmak.html" data-i18n="nav_contact">Habarlaşmak</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../lang.js"></script>
+    <script>
+        (function(){
+            'use strict';
+            function setVH(){ document.documentElement.style.setProperty('--vh',(window.innerHeight*0.01)+'px'); }
+            setVH();
+            window.addEventListener('resize', setVH);
+            window.addEventListener('orientationchange', () => setTimeout(setVH, 100));
+
+            // Hall system
+            const halls = document.querySelectorAll('.hall-container');
+            const nextBtns = document.querySelectorAll('.next-hall-btn');
+            document.querySelectorAll('.gallery-item').forEach(item => item.classList.add('visible'));
+
+            nextBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const nextNum = btn.getAttribute('data-next');
+                    if(!nextNum) return;
+                    switchHall(nextNum);
+                });
+            });
+
+            function switchHall(num){
+                const current = document.querySelector('.hall-container.active');
+                const target = document.querySelector('.hall-container[data-hall="'+num+'"]');
+                if(!target) return;
+                if(current){ current.style.opacity = '0'; current.style.transition = 'opacity .3s ease'; }
+                setTimeout(() => {
+                    halls.forEach(h => { h.classList.remove('active'); h.style.opacity=''; h.style.transition=''; });
+                    target.classList.add('active');
+                    target.querySelectorAll('.gallery-item').forEach(item => item.classList.add('visible'));
+                    target.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+                    const topPos = target.offsetTop - 80;
+                    window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+                    if(typeof window.applyTranslations === 'function') window.applyTranslations();
+                }, 300);
+            }
+
+            // Scroll reveals
+            const obs = new IntersectionObserver((entries)=>{
+                entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+            document.querySelectorAll('.hall-container.active .reveal').forEach(el => obs.observe(el));
+
+            // Lightbox
+            const lb = document.getElementById('lightbox');
+            const lbImg = document.getElementById('lightboxImg');
+            const lbCap = document.getElementById('lightboxCaption');
+            const lbClose = document.getElementById('lightboxClose');
+            document.addEventListener('click', (e) => {
+                const item = e.target.closest('.gallery-item');
+                if(!item) return;
+                const img = item.querySelector('img');
+                if(!img) return;
+                const titleEl = item.querySelector('.gallery-title');
+                const title = (titleEl && titleEl.textContent) || '';
+                lbImg.src = img.src;
+                lbImg.alt = title;
+                lbCap.textContent = title;
+                lb.classList.add('active');
+                document.body.classList.add('modal-open');
+            });
+            function closeLb(){
+                lb.classList.remove('active');
+                document.body.classList.remove('modal-open');
+                setTimeout(() => { lbImg.src = ''; }, 400);
+            }
+            lbClose.addEventListener('click', closeLb);
+            lb.addEventListener('click', (e) => { if(e.target === lb) closeLb(); });
+            document.addEventListener('keydown', (e) => {
+                if(e.key === 'Escape' && lb.classList.contains('active')) closeLb();
+            });
+
+            // Menu
+            const menuToggle = document.getElementById('menuToggle');
+            const sidePanel = document.getElementById('sidePanel');
+            const menuOverlay = document.getElementById('menuOverlay');
+            const closePanel = document.getElementById('closePanel');
+            const body = document.body;
+            function openPanel(){
+                menuToggle.classList.add('active'); sidePanel.classList.add('open'); menuOverlay.classList.add('active'); body.classList.add('noscroll');
+                sidePanel.querySelectorAll('.nav-item').forEach((item, i) => {
+                    setTimeout(() => item.classList.add('visible'), i * 60);
+                });
+            }
+            function closePanelFn(){
+                menuToggle.classList.remove('active'); sidePanel.classList.remove('open'); menuOverlay.classList.remove('active'); body.classList.remove('noscroll');
+                sidePanel.querySelectorAll('.nav-item').forEach(el => el.classList.remove('visible'));
+            }
+            menuToggle.addEventListener('click', openPanel);
+            closePanel.addEventListener('click', closePanelFn);
+            menuOverlay.addEventListener('click', closePanelFn);
+            document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && sidePanel.classList.contains('open')) closePanelFn(); });
+            sidePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closePanelFn()));
+
+            // Back btn
+            const wrapper = document.getElementById('backBtnWrapper');
+            const footer = document.getElementById('footer');
+            if(wrapper && footer){
+                const bObs2 = new IntersectionObserver((entries)=>{
+                    entries.forEach(e => { if(e.isIntersecting) wrapper.classList.add('hidden'); else wrapper.classList.remove('hidden'); });
+                }, { threshold: 0, rootMargin: '0px' });
+                bObs2.observe(footer);
+            }
+        })();
+    </script>
+</body>
+</html>
